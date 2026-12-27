@@ -20,14 +20,14 @@ fail_bytes=$(awk "BEGIN{printf \"%d\", $FAIL_MB * 1048576}")
 if [ "$#" -gt 0 ]; then
   files=("$@")
 else
-  IFS=$'\n' read -r -d '' -a files < <(find . -name '*.gif' -not -path './.git/*' | sort && printf '\0')
+  IFS=$'\n' read -r -d '' -a files < <(find . -iname '*.gif' -not -path './.git/*' | sort && printf '\0')
 fi
 
 status=0
 warned=0
 for f in "${files[@]}"; do
   [ -f "$f" ] || continue
-  case "$f" in *.gif|*.GIF) ;; *) continue ;; esac
+  case "$f" in *.[gG][iI][fF]) ;; *) continue ;; esac
 
   size=$(stat -f%z "$f" 2>/dev/null || stat -c%s "$f")
   mb=$(awk "BEGIN{printf \"%.2f\", $size/1048576}")
